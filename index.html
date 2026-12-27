@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linguagem de Programação</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #12121a;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --accent: #ff6b6b;
+      --accent2: #4ecdc4;
+      --accent3: #ffe66d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 2rem;
+      text-align: center;
+      border-bottom: 1px solid #2a2a3a;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--text), var(--muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #222;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .card img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin: 0 auto 1rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #2a2a3a;
+      margin-top: 3rem;
+    }
+
+    .footer-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .footer-icons img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-icons img:hover {
+      opacity: 1;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Linguagem de Programação</h1>
+    <p class="subtitle">Explore as principais linguagens de programação</p>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card">
+        <img src="assets/img/c.svg" alt="C">
+        <h3>C</h3>
+        <p>Linguagem procedural criada em 1972</p>
+      </div>
+
+      <div class="card">
+        <img src="assets/img/java.svg" alt="Java">
+        <h3>Java</h3>
+        <p>Linguagem orientada a objetos criada em 1995</p>
+      </div>
+
+      <div class="card">
+        <img src="assets/img/javascript.png" alt="JavaScript">
+        <h3>JavaScript</h3>
+        <p>Linguagem para desenvolvimento web criada em 1995</p>
+      </div>
+
+      <div class="card">
+        <img src="assets/img/php.svg" alt="PHP">
+        <h3>PHP</h3>
+        <p>Linguagem de script para desenvolvimento web criada em 1994</p>
+      </div>
+
+      <div class="card">
+        <img src="assets/img/python.svg" alt="Python">
+        <h3>Python</h3>
+        <p>Linguagem de alto nível criada em 1991</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-icons">
+      <img src="assets/img/c.svg" alt="C">
+      <img src="assets/img/java.svg" alt="Java">
+      <img src="assets/img/javascript.png" alt="JavaScript">
+      <img src="assets/img/php.svg" alt="PHP">
+      <img src="assets/img/python.svg" alt="Python">
+    </div>
+    <p>&copy; 2027</p>
+  </footer>
+</body>
+</html>
