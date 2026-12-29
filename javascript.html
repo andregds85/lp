@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript — Linguagem de Programação</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #12121a;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --accent: #ff6b6b;
+      --accent2: #4ecdc4;
+      --accent3: #ffe66d;
+      --js: #f7df1e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 2rem;
+      text-align: center;
+      border-bottom: 1px solid #2a2a3a;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      color: var(--text);
+    }
+
+    .lang-logo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin: 0 auto 1rem;
+      display: block;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0 0 0.5rem;
+      background: linear-gradient(135deg, var(--text), var(--muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .section {
+      background: var(--bg-card);
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .section h2 {
+      font-size: 1.3rem;
+      margin: 0 0 0.75rem;
+      color: var(--text);
+    }
+
+    .section p {
+      color: var(--muted);
+      margin: 0.5rem 0;
+    }
+
+    .section ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    .section li {
+      margin-bottom: 0.4rem;
+    }
+
+    .section li strong {
+      color: var(--text);
+    }
+
+    .code-block {
+      background: #07070b;
+      border: 1px solid #2a2a3a;
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .code-block .kw {
+      color: var(--accent);
+    }
+
+    .code-block .var {
+      color: var(--accent2);
+    }
+
+    .code-block .str {
+      color: var(--accent3);
+    }
+
+    .code-block .fn {
+      color: var(--js);
+    }
+
+    .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #2a2a3a;
+      margin-top: 3rem;
+    }
+
+    .footer-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .footer-icons img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-icons img:hover {
+      opacity: 1;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 1.5rem 1rem;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .container {
+        padding: 1.25rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back-link" href="index.html">&larr; Voltar para linguagens</a>
+    <img class="lang-logo" src="assets/img/javascript.png" alt="Logotipo do JavaScript">
+    <h1>JavaScript</h1>
+    <p class="subtitle">Linguagem para desenvolvimento web criada em 1995</p>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>O que é o JavaScript?</h2>
+      <p>
+        JavaScript (JS) é uma linguagem de programação de alto nível,
+        interpretada e dinâmica. É uma das três tecnologias fundamentais da web,
+        ao lado do HTML e do CSS: enquanto o HTML estrutura o conteúdo e o CSS
+        cuida da aparência, o JavaScript adiciona comportamento e interatividade
+        às páginas.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>História</h2>
+      <p>
+        Foi criada em 1995 por Brendan Eich na Netscape, em apenas alguns dias,
+        com o nome inicial de Mocha e depois LiveScript, até receber o nome
+        JavaScript. Em 1997, a linguagem foi padronizada como ECMAScript.
+        Com o surgimento do Node.js em 2009, passou a ser usada também fora do
+        navegador, no servidor.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Características</h2>
+      <ul>
+        <li><strong>Execução no navegador:</strong> roda no lado do cliente, permitindo páginas interativas sem recarregar.</li>
+        <li><strong>Multiparadigma:</strong> suporta programação orientada a objetos, funcional e imperativa.</li>
+        <li><strong>Assíncrono:</strong> usa callbacks, Promises e async/await para operações sem bloquear a interface.</li>
+        <li><strong>Onipresente:</strong> funciona em todos os navegadores modernos e, com o Node.js, também no servidor.</li>
+        <li><strong>Ecossistema gigante:</strong> bibliotecas e frameworks como React, Vue, Angular e Express, com o gerenciador de pacotes npm.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Exemplo de código</h2>
+      <pre class="code-block"><code><span class="kw">const</span> <span class="var">linguagem</span> = <span class="str">"JavaScript"</span>;
+<span class="kw">const</span> <span class="var">ano</span> = 1995;
+
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">`A linguagem ${linguagem} foi criada em ${ano}.`</span>);</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Onde é usado</h2>
+      <p>
+        O JavaScript está presente em praticamente todos os sites modernos:
+        menus interativos, formulários validados, animações, aplicações web
+        completas (SPAs), jogos no navegador, aplicativos móveis e híbridos,
+        APIs e servidores com Node.js, além de automações e ferramentas de
+        desenvolvimento.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-icons">
+      <img src="assets/img/c.svg" alt="C">
+      <img src="assets/img/java.svg" alt="Java">
+      <img src="assets/img/javascript.png" alt="JavaScript">
+      <img src="assets/img/php.svg" alt="PHP">
+      <img src="assets/img/python.svg" alt="Python">
+    </div>
+    <p>&copy; 2027</p>
+  </footer>
+</body>
+</html>

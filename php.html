@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHP — Linguagem de Programação</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #12121a;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --accent: #ff6b6b;
+      --accent2: #4ecdc4;
+      --accent3: #ffe66d;
+      --php: #8892be;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 2rem;
+      text-align: center;
+      border-bottom: 1px solid #2a2a3a;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      color: var(--text);
+    }
+
+    .lang-logo {
+      width: 160px;
+      height: 120px;
+      object-fit: contain;
+      margin: 0 auto 1rem;
+      display: block;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0 0 0.5rem;
+      background: linear-gradient(135deg, var(--text), var(--muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .section {
+      background: var(--bg-card);
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .section h2 {
+      font-size: 1.3rem;
+      margin: 0 0 0.75rem;
+      color: var(--text);
+    }
+
+    .section p {
+      color: var(--muted);
+      margin: 0.5rem 0;
+    }
+
+    .section ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    .section li {
+      margin-bottom: 0.4rem;
+    }
+
+    .section li strong {
+      color: var(--text);
+    }
+
+    .code-block {
+      background: #07070b;
+      border: 1px solid #2a2a3a;
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .code-block .tag {
+      color: var(--accent);
+    }
+
+    .code-block .var {
+      color: var(--accent2);
+    }
+
+    .code-block .str {
+      color: var(--accent3);
+    }
+
+    .site-link {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.65rem 1.1rem;
+      background: var(--php);
+      color: #0a0a0f;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .site-link:hover,
+    .site-link:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(136, 146, 190, 0.35);
+    }
+
+    .site-link:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 3px;
+    }
+
+    .site-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .site-actions .site-link {
+      margin-top: 0;
+    }
+
+    .site-link.code-link {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--php);
+    }
+
+    .site-link.code-link:hover,
+    .site-link.code-link:focus-visible {
+      background: rgba(136, 146, 190, 0.15);
+      box-shadow: 0 6px 16px rgba(136, 146, 190, 0.25);
+    }
+
+    .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #2a2a3a;
+      margin-top: 3rem;
+    }
+
+    .footer-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .footer-icons img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-icons img:hover {
+      opacity: 1;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 1.5rem 1rem;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .container {
+        padding: 1.25rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back-link" href="index.html">&larr; Voltar para linguagens</a>
+    <img class="lang-logo" src="assets/img/php.svg" alt="Logotipo do PHP">
+    <h1>PHP</h1>
+    <p class="subtitle">Linguagem de script para desenvolvimento web criada em 1994</p>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>O que é o PHP?</h2>
+      <p>
+        PHP (Hypertext Preprocessor) é uma linguagem de script de código aberto,
+        executada no servidor e especialmente voltada para o desenvolvimento de
+        páginas e aplicações web dinâmicas. Um arquivo PHP pode conter HTML,
+        CSS, JavaScript e código PHP, que é interpretado antes de a página
+        chegar ao navegador.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>História</h2>
+      <p>
+        Foi criada em 1994 por Rasmus Lerdorf, inicialmente como um conjunto de
+        scripts para rastrear visitas em seu currículo online. Ganhou adoção
+        rapidamente e se tornou uma das linguagens mais usadas na web, estando
+        por trás de plataformas como WordPress, Drupal e Laravel.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Características</h2>
+      <ul>
+        <li><strong>Execução no servidor:</strong> o código roda no servidor e gera HTML enviado ao navegador.</li>
+        <li><strong>Integração com HTML:</strong> pode ser embutido diretamente em páginas HTML.</li>
+        <li><strong>Ampla integração com bancos de dados:</strong> suporte nativo a MySQL, PostgreSQL, SQLite e outros.</li>
+        <li><strong>Ecossistema maduro:</strong> frameworks como Laravel, Symfony e CodeIgniter, além do gerenciador de pacotes Composer.</li>
+        <li><strong>Código aberto:</strong> distribuído gratuitamente sob a licença PHP.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Exemplo de código</h2>
+      <pre class="code-block"><code><span class="tag">&lt;?php</span>
+<span class="var">$linguagem</span> = <span class="str">"PHP"</span>;
+<span class="var">$ano</span> = 1994;
+
+<span class="tag">echo</span> <span class="str">"A linguagem {$linguagem} foi criada em {$ano}."</span>;
+<span class="tag">?&gt;</span></code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Onde é usado</h2>
+      <p>
+        O PHP é utilizado em sites institucionais, lojas virtuais, sistemas de
+        gestão de conteúdo (como WordPress), APIs e aplicações web em geral.
+        É fácil de hospedar e amplamente suportado por servidores e serviços
+        de hospedagem compartilhada.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Site em PHP rodando localmente</h2>
+      <p>
+        Veja um projeto PHP em funcionamento no servidor local (XAMPP) e o
+        código-fonte disponível no GitHub:
+      </p>
+      <div class="site-actions">
+        <a class="site-link" href="http://localhost/iaphp/" target="_blank" rel="noopener noreferrer">
+          Abrir http://localhost/iaphp/
+        </a>
+        <a class="site-link code-link" href="https://github.com/andregds85/IA_php" target="_blank" rel="noopener noreferrer">
+          Ver código no GitHub
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-icons">
+      <img src="assets/img/c.svg" alt="C">
+      <img src="assets/img/java.svg" alt="Java">
+      <img src="assets/img/javascript.png" alt="JavaScript">
+      <img src="assets/img/php.svg" alt="PHP">
+      <img src="assets/img/python.svg" alt="Python">
+    </div>
+    <p>&copy; 2027</p>
+  </footer>
+</body>
+</html>
